@@ -1,0 +1,275 @@
+/* =========================================================
+   Rosy Radio — a dusty-pink, 60s record player theme
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Swap the font here if you ever want a different one */
+  --rr-font: "Figtree", "Segoe UI", sans-serif;
+
+  --rr-radius: 16px;      /* big panels & cards */
+  --rr-radius-sm: 10px;   /* cover art, inputs */
+  --rr-line: 2px solid var(--spice-shadow);            /* cocoa outline */
+  --rr-drop: 3px 3px 0 var(--spice-shadow);            /* retro offset shadow */
+  --rr-drop-hover: 5px 5px 0 var(--spice-shadow);
+
+  /* little heart shape, used as a mask so it takes any color */
+  --rr-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+
+  /* wallpaper tile: one cream polka dot + one tiny cream heart */
+  --rr-wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23fbf2ee' fill-opacity='.5'/%3E%3Cpath transform='translate(29 29) scale(.42)' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' fill='%23fbf2ee' fill-opacity='.45'/%3E%3C/svg%3E");
+
+  /* fine woven-linen texture, like fabric */
+  --rr-linen:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(74, 42, 44, 0.035) 0 1px, transparent 1px 3px);
+
+  --encore-body-font-stack: var(--rr-font) !important;
+  --encore-title-font-stack: var(--rr-font) !important;
+  --encore-variable-font-stack: var(--rr-font) !important;
+}
+
+/* ---------- Font everywhere ---------- */
+body,
+body *:not(svg):not(path):not(code) {
+  font-family: var(--rr-font) !important;
+}
+
+h1, h2, .encore-text-title-large, .encore-text-title-medium {
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Main panels: rounded with outlines ---------- */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar,
+.Root__now-playing-bar {
+  border: var(--rr-line) !important;
+  border-radius: var(--rr-radius) !important;
+  overflow: hidden;
+}
+
+/* Hearts-and-dots wallpaper on woven linen behind the main view */
+.Root__main-view {
+  background-color: var(--spice-main) !important;
+  background-image: var(--rr-wallpaper), var(--rr-linen);
+  background-size: 48px 48px, auto, auto;
+}
+.Root__main-view .main-view-container,
+.Root__main-view .main-view-container__scroll-node-child,
+.Root__main-view .main-view-container__scroll-node {
+  background: transparent !important;
+}
+
+/* ---------- Cards: cream tiles with offset shadow ---------- */
+.main-card-card,
+[data-encore-id="card"] {
+  background: var(--spice-card) !important;
+  border: var(--rr-line) !important;
+  border-radius: var(--rr-radius) !important;
+  box-shadow: var(--rr-drop) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.main-card-card:hover,
+[data-encore-id="card"]:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--rr-drop-hover) !important;
+}
+.main-card-card img,
+.main-cardImage-imageWrapper,
+.main-cardImage-image {
+  border-radius: var(--rr-radius-sm) !important;
+}
+
+/* Rounded cover art & images in general */
+.main-entityHeader-image,
+.main-image-image,
+[data-testid="cover-art-image"] {
+  border-radius: var(--rr-radius-sm) !important;
+}
+
+/* ---------- Buttons ---------- */
+[data-encore-id="buttonPrimary"] > [class*="ButtonInner"] {
+  border: var(--rr-line) !important;
+  box-shadow: 2px 2px 0 var(--spice-shadow) !important;
+}
+[data-encore-id="buttonPrimary"]:hover > [class*="ButtonInner"] {
+  box-shadow: 3px 3px 0 var(--spice-shadow) !important;
+}
+
+/* Search bar & inputs */
+input,
+[data-encore-id="formInput"] {
+  border-radius: 999px !important;
+}
+
+/* ---------- Now playing bar: like a little transistor radio ---------- */
+.Root__now-playing-bar {
+  background-color: var(--spice-player) !important;
+  /* faint speaker-grille stripes */
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(var(--spice-rgb-shadow), 0.05) 0 1px,
+    transparent 1px 4px
+  ) !important;
+  box-shadow: var(--rr-drop) !important;
+}
+.Root__now-playing-bar > * {
+  background: transparent !important;
+}
+
+/* Cover art becomes a vinyl record... */
+.Root__now-playing-bar [data-testid="now-playing-widget"] img {
+  border-radius: 50% !important;
+  border: 3px solid #2e1f1e;
+  box-shadow: 0 0 0 2px var(--spice-player), 0 0 0 4px rgba(46, 31, 30, 0.35);
+}
+/* ...that spins while a song is playing */
+@keyframes rr-spin {
+  to { transform: rotate(360deg); }
+}
+.Root__now-playing-bar:has([data-testid="control-button-playpause"][aria-label="Pause"])
+  [data-testid="now-playing-widget"] img {
+  animation: rr-spin 6s linear infinite;
+}
+
+/* Chunky rounded progress & volume bars */
+.progress-bar {
+  --fg-color: var(--spice-button) !important;
+  --bg-color: rgba(var(--spice-rgb-shadow), 0.15) !important;
+  --progress-bar-height: 6px !important;
+  --progress-bar-radius: 999px !important;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar-thumb,
+.os-scrollbar-handle {
+  background: var(--spice-misc) !important;
+  border-radius: 999px !important;
+}
+
+/* =========================================================
+   FLAVOR: hearts & old-timey radio bits
+   ========================================================= */
+
+/* ♡ A little heart in front of every section heading */
+.Root__main-view section h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.4em;
+  vertical-align: 0.02em;
+  background: var(--spice-button);
+  -webkit-mask: var(--rr-heart) center / contain no-repeat;
+  mask: var(--rr-heart) center / contain no-repeat;
+}
+
+/* ♡ The song-progress handle is a heart that travels along the dial */
+.playback-bar .progress-bar__slider {
+  display: block !important;
+  opacity: 1 !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: -8px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--spice-button-active) !important;
+  -webkit-mask: var(--rr-heart) center / contain no-repeat;
+  mask: var(--rr-heart) center / contain no-repeat;
+}
+
+/* 📻 Radio tuning-dial tick marks under the progress bar */
+.playback-bar {
+  padding-bottom: 7px;
+  background:
+    repeating-linear-gradient(90deg, rgba(var(--spice-rgb-shadow), 0.45) 0 1px, transparent 1px 40px)
+      bottom / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, rgba(var(--spice-rgb-shadow), 0.25) 0 1px, transparent 1px 8px)
+      bottom / 100% 3px no-repeat;
+}
+
+/* 📻 Shuffle / prev / next / repeat become chunky cream push-buttons */
+.player-controls__left button,
+.player-controls__right button {
+  background: var(--spice-card) !important;
+  border: var(--rr-line) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 0 var(--spice-shadow) !important;
+  min-width: 34px !important;
+  height: 30px !important;
+  margin: 0 3px !important;
+  color: var(--spice-text) !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease !important;
+}
+.player-controls__left button:active,
+.player-controls__right button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--spice-shadow) !important;
+}
+/* shuffle / repeat stay "latched down" while they're on */
+.player-controls__left button[aria-checked="true"],
+.player-controls__right button[aria-checked="true"] {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--spice-shadow) !important;
+  background: var(--spice-highlight-elevated) !important;
+}
+
+/* 📻 Play / pause is a big round radio knob */
+[data-testid="control-button-playpause"] {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  border: var(--rr-line) !important;
+  background: radial-gradient(circle at 35% 30%, var(--spice-card) 0 45%, var(--spice-misc) 100%) !important;
+  box-shadow:
+    0 0 0 3px var(--spice-player),
+    0 0 0 5px var(--spice-shadow),
+    2px 3px 0 5px var(--spice-shadow) !important;
+  margin: 0 10px !important;
+}
+[data-testid="control-button-playpause"] > *,
+[data-testid="control-button-playpause"] span {
+  background: transparent !important;
+  color: var(--spice-text) !important;
+}
+[data-testid="control-button-playpause"] svg {
+  fill: var(--spice-text) !important;
+}
+
+/* 📻 "ON AIR" lamp over the record: glows while playing, dims when paused */
+.Root__now-playing-bar [data-testid="now-playing-widget"] {
+  position: relative;
+}
+.Root__now-playing-bar [data-testid="now-playing-widget"]::before {
+  content: "ON AIR";
+  position: absolute;
+  top: -2px;
+  left: 4px;
+  z-index: 3;
+  padding: 1px 5px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--spice-card);
+  background: var(--spice-subtext);
+  border: 1.5px solid var(--spice-shadow);
+  border-radius: 999px;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.Root__now-playing-bar:has([data-testid="control-button-playpause"][aria-label="Pause"])
+  [data-testid="now-playing-widget"]::before {
+  opacity: 1;
+  background: var(--spice-notification-error);
+  box-shadow: 0 0 6px 1px rgba(var(--spice-rgb-notification-error), 0.7);
+}
+
+/* ---------- Little extras ---------- */
+::selection {
+  background: var(--spice-button);
+  color: var(--spice-card);
+}

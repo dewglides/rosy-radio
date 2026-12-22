@@ -1,0 +1,12 @@
+{
+  "name": "Rosy Radio",
+  "description": "A dusty mauve-pink, 60s record player theme: cream cards, rounded corners, a spinning vinyl, radio-knob controls, an ON AIR lamp and little hearts everywhere.",
+  "preview": "screenshot.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "authors": [
+    { "name": "dewglides", "url": "https://github.com/dewglides" }
+  ],
+  "tags": ["light", "pink", "pastel", "retro", "cute"]
+}
