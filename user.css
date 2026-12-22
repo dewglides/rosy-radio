@@ -99,6 +99,30 @@ h1, h2, .encore-text-title-large, .encore-text-title-medium {
   box-shadow: 3px 3px 0 var(--spice-shadow) !important;
 }
 
+/* Filter chips (All / Music / Podcasts...): readable cream pills */
+[data-encore-id="chip"]:not(button),
+button[data-encore-id="chip"] {
+  background: var(--spice-card) !important;
+  color: var(--spice-text) !important;
+  border: 1.5px solid var(--spice-shadow) !important;
+  border-radius: 999px !important;
+}
+[data-encore-id="chip"]:hover {
+  background: var(--spice-main-elevated) !important;
+}
+[aria-checked="true"] > [data-encore-id="chip"],
+[aria-checked="true"][data-encore-id="chip"],
+[aria-selected="true"] > [data-encore-id="chip"],
+[aria-pressed="true"] > [data-encore-id="chip"] {
+  background: var(--spice-button) !important;
+  color: var(--spice-card) !important;
+}
+/* a chip nested inside another chip-styled element shouldn't double up */
+[data-encore-id="chip"] [data-encore-id="chip"] {
+  border: 0 !important;
+  background: transparent !important;
+}
+
 /* Search bar & inputs */
 input,
 [data-encore-id="formInput"] {
@@ -120,18 +144,47 @@ input,
   background: transparent !important;
 }
 
-/* Cover art becomes a vinyl record... */
-.Root__now-playing-bar [data-testid="now-playing-widget"] img {
+/* Cover art becomes a vinyl record...
+   (Spotify renamed the widget to "-v2" in newer versions; this matches both) */
+.Root__now-playing-bar :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])
+  [data-testid="cover-art-container"],
+.Root__now-playing-bar .main-nowPlayingWidget-coverArtContainer {
+  position: relative;
   border-radius: 50% !important;
-  border: 3px solid #2e1f1e;
-  box-shadow: 0 0 0 2px var(--spice-player), 0 0 0 4px rgba(46, 31, 30, 0.35);
+  overflow: hidden !important;
+  border: 3px solid #2e1f1e !important;
+  box-shadow: 0 0 0 2px var(--spice-player), 0 0 0 4px rgba(46, 31, 30, 0.35) !important;
+}
+.Root__now-playing-bar :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])
+  [data-testid="cover-art-container"] img,
+.Root__now-playing-bar .main-nowPlayingWidget-coverArtContainer img {
+  border-radius: 50% !important;
+}
+/* the little spindle hole in the middle of the record */
+.Root__now-playing-bar :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])
+  [data-testid="cover-art-container"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--spice-player);
+  box-shadow: 0 0 0 2px #2e1f1e;
+  z-index: 2;
+  pointer-events: none;
 }
 /* ...that spins while a song is playing */
 @keyframes rr-spin {
   to { transform: rotate(360deg); }
 }
 .Root__now-playing-bar:has([data-testid="control-button-playpause"][aria-label="Pause"])
-  [data-testid="now-playing-widget"] img {
+  :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])
+  [data-testid="cover-art-container"],
+.Root__now-playing-bar:has([data-testid="control-button-playpause"][aria-label="Pause"])
+  .main-nowPlayingWidget-coverArtContainer {
   animation: rr-spin 6s linear infinite;
 }
 
@@ -154,14 +207,18 @@ input,
    FLAVOR: hearts & old-timey radio bits
    ========================================================= */
 
-/* ♡ A little heart in front of every section heading */
+/* ♡ A little heart in front of every section heading
+   (flex keeps the heart on the same line as the title) */
+.Root__main-view section h2 {
+  display: flex !important;
+  align-items: center;
+}
 .Root__main-view section h2::before {
   content: "";
-  display: inline-block;
+  flex: 0 0 auto;
   width: 0.72em;
   height: 0.72em;
   margin-right: 0.4em;
-  vertical-align: 0.02em;
   background: var(--spice-button);
   -webkit-mask: var(--rr-heart) center / contain no-repeat;
   mask: var(--rr-heart) center / contain no-repeat;
@@ -240,10 +297,10 @@ input,
 }
 
 /* 📻 "ON AIR" lamp over the record: glows while playing, dims when paused */
-.Root__now-playing-bar [data-testid="now-playing-widget"] {
+.Root__now-playing-bar :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"]) {
   position: relative;
 }
-.Root__now-playing-bar [data-testid="now-playing-widget"]::before {
+.Root__now-playing-bar :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])::before {
   content: "ON AIR";
   position: absolute;
   top: -2px;
@@ -262,7 +319,7 @@ input,
   transition: all 0.3s ease;
 }
 .Root__now-playing-bar:has([data-testid="control-button-playpause"][aria-label="Pause"])
-  [data-testid="now-playing-widget"]::before {
+  :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"])::before {
   opacity: 1;
   background: var(--spice-notification-error);
   box-shadow: 0 0 6px 1px rgba(var(--spice-rgb-notification-error), 0.7);
