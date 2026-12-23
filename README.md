@@ -6,7 +6,7 @@ A dusty mauve-pink [Spicetify](https://spicetify.app) theme inspired by 60s reco
 
 ## Features
 
-- Soft dusty-pink palette with warm cocoa-brown text and cream cards. No hot pink!
+- Soft dusty-pink palette with warm cocoa-brown text and cream cards.
 - Rounded corners, cocoa outlines and flat retro offset shadows
 - Woven-linen background with tiny cream hearts and polka dots
 - A little heart before every section heading
